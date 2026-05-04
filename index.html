@@ -1,1 +1,692 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Gurijala Varshit · Play & Hobbies</title>
+  <!-- Google Fonts + smooth modern styling -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(145deg, #f7f0e6 0%, #e9dfd1 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    /* main app card */
+    .app-container {
+      max-width: 1300px;
+      width: 100%;
+      background: rgba(255, 248, 235, 0.95);
+      backdrop-filter: blur(2px);
+      border-radius: 3.5rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      transition: all 0.2s ease;
+    }
+
+    /* header with dynamic wave & personal info */
+    .hero-section {
+      background: linear-gradient(135deg, #2b5e3b 0%, #1e3a2f 100%);
+      padding: 2rem 2.5rem 3rem 2.5rem;
+      color: white;
+      position: relative;
+      clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+    }
+
+    .hero-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .greeting h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(120deg, #fff, #d9e6b3);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .greeting p {
+      font-size: 1.3rem;
+      font-weight: 500;
+      margin-top: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .class-badge {
+      background: #f4b942;
+      padding: 0.25rem 1rem;
+      border-radius: 100px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #2d2b1f;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .hobby-quote {
+      background: rgba(255,255,210,0.15);
+      backdrop-filter: blur(4px);
+      padding: 1rem 1.8rem;
+      border-radius: 2rem;
+      text-align: center;
+      border: 1px solid rgba(255,240,150,0.4);
+    }
+
+    .hobby-quote i {
+      font-size: 1.7rem;
+      margin-right: 0.4rem;
+      color: #ffdd88;
+    }
+
+    .hobby-quote span {
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    /* stats mini row */
+    .stats-row {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 1.8rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-card {
+      background: rgba(255,255,245,0.2);
+      padding: 0.5rem 1.2rem;
+      border-radius: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-weight: 500;
+      backdrop-filter: blur(4px);
+    }
+
+    /* two column layout for hobbies & interactive zone */
+    .dashboard {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      padding: 2.5rem;
+    }
+
+    .hobby-showcase {
+      flex: 1.2;
+      min-width: 260px;
+    }
+
+    .interactive-zone {
+      flex: 1;
+      min-width: 260px;
+      background: #fef9ef;
+      border-radius: 2rem;
+      padding: 1.8rem 1.5rem;
+      box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.08);
+      border: 1px solid #ffefcf;
+    }
+
+    .section-title {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #2c4b32;
+      border-left: 7px solid #f4b942;
+      padding-left: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hobby-card {
+      background: white;
+      border-radius: 2rem;
+      margin-bottom: 1.8rem;
+      padding: 1.2rem 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
+      cursor: pointer;
+      border: 1px solid #f0e2ce;
+    }
+
+    .hobby-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.15);
+      border-color: #ffda9e;
+    }
+
+    .hobby-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hobby-icon {
+      font-size: 2.5rem;
+      background: #eef3e6;
+      width: 55px;
+      height: 55px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 30px;
+    }
+
+    .hobby-name {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #2e4727;
+    }
+
+    .hobby-desc {
+      color: #5a5a48;
+      line-height: 1.4;
+      margin-left: 0.5rem;
+      font-weight: 500;
+    }
+
+    .fun-fact {
+      background: #faf3e0;
+      border-radius: 1rem;
+      padding: 0.7rem 1rem;
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: #7f5e2e;
+      display: inline-block;
+    }
+
+    /* interactive section */
+    .energy-meter {
+      background: #e9e0cf;
+      border-radius: 1.5rem;
+      padding: 1.2rem;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .meter-label {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+      color: #3b3a2c;
+    }
+
+    .progress-bar-bg {
+      background: #d6cbb8;
+      border-radius: 50px;
+      height: 14px;
+      width: 100%;
+      overflow: hidden;
+      margin: 0.7rem 0;
+    }
+
+    .progress-fill {
+      width: 70%;
+      height: 100%;
+      background: linear-gradient(90deg, #f4b942, #f8d568);
+      border-radius: 50px;
+      transition: width 0.25s ease;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin: 1rem 0;
+    }
+
+    .btn {
+      border: none;
+      background: #f4b942;
+      padding: 0.6rem 1.2rem;
+      border-radius: 2rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: 0.1s linear;
+      color: #2b2b1a;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-secondary {
+      background: #cfb27c;
+      color: white;
+    }
+
+    .score-area {
+      background: #fff7ea;
+      border-radius: 1.5rem;
+      padding: 1rem;
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .points {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #c9862c;
+    }
+
+    .fact-generator {
+      margin-top: 1.8rem;
+      background: #fff3e2;
+      border-radius: 1.5rem;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .random-fact-text {
+      font-style: italic;
+      font-weight: 500;
+      margin: 0.5rem 0;
+      color: #4e3e24;
+    }
+
+    footer {
+      background: #e1d5c2;
+      padding: 1rem 2rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #4e483a;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    @media (max-width: 750px) {
+      .hero-section { padding: 1.5rem; }
+      .greeting h1 { font-size: 1.8rem; }
+      .dashboard { padding: 1.5rem; }
+      .hobby-name { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+  <!-- Hero section with personal identity -->
+  <div class="hero-section">
+    <div class="hero-content">
+      <div class="greeting">
+        <h1>🏆 Gurijala Varshit</h1>
+        <p>
+          <span>🌟 Class 6 · Agile Learner</span>
+          <span class="class-badge"><i class="fas fa-graduation-cap"></i> 6th Grade</span>
+        </p>
+        <div class="stats-row">
+          <div class="stat-card"><i class="fas fa-volleyball-ball"></i> Volleyball lover</div>
+          <div class="stat-card"><i class="fas fa-running"></i> Kho Kho champion</div>
+          <div class="stat-card"><i class="fas fa-smile-wink"></i> Energetic sportsperson</div>
+        </div>
+      </div>
+      <div class="hobby-quote">
+        <i class="fas fa-quote-left"></i>
+        <span>Play with passion, win with smile!</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main interactive dashboard -->
+  <div class="dashboard">
+    <!-- LEFT: Hobbies showcase (Volleyball & Kho Kho) -->
+    <div class="hobby-showcase">
+      <div class="section-title">
+        <i class="fas fa-heart" style="color:#e25822;"></i> My Hobbies
+      </div>
+
+      <!-- Volleyball Card -->
+      <div class="hobby-card" id="volleyballCard">
+        <div class="hobby-header">
+          <div class="hobby-icon"><i class="fas fa-volleyball-ball"></i></div>
+          <div class="hobby-name">VOLLEY BALL</div>
+        </div>
+        <div class="hobby-desc">
+          🏐 I love spiking, setting, and diving on the court. Volleyball teaches teamwork and quick reflexes!
+        </div>
+        <div class="fun-fact">
+          <i class="fas fa-lightbulb"></i> Fun fact: Beach volleyball became an Olympic sport in 1996.
+        </div>
+      </div>
+
+      <!-- Kho Kho Card -->
+      <div class="hobby-card" id="khoKhoCard">
+        <div class="hobby-header">
+          <div class="hobby-icon"><i class="fas fa-people-arrows"></i></div>
+          <div class="hobby-name">KHO KHO</div>
+        </div>
+        <div class="hobby-desc">
+          🏃🏽‍♂️ The game of chase & tag! I'm super fast and love the strategic 'Kho'呼喊. It's traditional Indian sport.
+        </div>
+        <div class="fun-fact">
+          <i class="fas fa-lightbulb"></i> Fun fact: Kho Kho originated in ancient India and is the second most popular tag game.
+        </div>
+      </div>
+
+      <!-- Extra motivation message -->
+      <div style="background: #f5ede0; border-radius: 1.5rem; padding: 1rem; margin-top: 0.5rem; text-align: center;">
+        <i class="fas fa-trophy" style="color:#f4b942;"></i> “Practice makes progress — keep playing, Varshit!”
+      </div>
+    </div>
+
+    <!-- RIGHT: Interactive Zone (sports energy meter & mini-game) -->
+    <div class="interactive-zone">
+      <div class="section-title" style="font-size:1.4rem; border-left-color:#e25822;">
+        <i class="fas fa-gamepad"></i> Play & Energy Lab
+      </div>
+
+      <!-- Energy Meter (dynamic for both sports) -->
+      <div class="energy-meter">
+        <div class="meter-label"><i class="fas fa-bolt"></i> Varshit's Sport Energy</div>
+        <div class="progress-bar-bg">
+          <div class="progress-fill" id="energyFill" style="width: 70%;"></div>
+        </div>
+        <div id="energyPercent" style="font-weight:bold; margin-top: 6px;">70% · Ready to play!</div>
+        <div class="action-buttons">
+          <button class="btn" id="boostVolleyBtn"><i class="fas fa-volleyball-ball"></i> Spike (Volley +10)</button>
+          <button class="btn" id="boostKhoBtn"><i class="fas fa-people-arrows"></i> Chase (Kho Kho +10)</button>
+          <button class="btn btn-secondary" id="restBtn"><i class="fas fa-moon"></i> Rest & Recover</button>
+        </div>
+      </div>
+
+      <!-- Score / points system (fun points collector) -->
+      <div class="score-area">
+        <div><i class="fas fa-star" style="color:#eab308;"></i> MY HOBBY POINTS</div>
+        <div class="points" id="pointsDisplay">0</div>
+        <div style="font-size: 0.8rem;">Earn points by playing your hobbies!</div>
+        <div style="display: flex; gap: 0.8rem; justify-content: center; margin-top: 0.8rem;">
+          <button class="btn" id="volleyPointBtn"><i class="fas fa-volleyball-ball"></i> +15 Volley rally</button>
+          <button class="btn" id="khoPointBtn"><i class="fas fa-people-arrows"></i> +15 Kho Kho dash</button>
+        </div>
+      </div>
+
+      <!-- Random inspiring fact generator (sports themed) -->
+      <div class="fact-generator">
+        <i class="fas fa-comment-dots"></i> <strong>Sports Wisdom</strong>
+        <div class="random-fact-text" id="randomFact">Click the button for an inspiring sports fact!</div>
+        <button class="btn" id="newFactBtn" style="background:#ab8e5c; margin-top: 8px;"><i class="fas fa-sync-alt"></i> New Fact</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer with personal touch -->
+  <footer>
+    <span><i class="far fa-copyright"></i> Gurijala Varshit · Class 6 </span>
+    <span><i class="fas fa-heartbeat"></i> Hobbies: Volleyball & Kho Kho  </span>
+    <span><i class="fas fa-futbol"></i> Stay active, stay happy!</span>
+  </footer>
+</div>
+
+<script>
+  // ---- App state machine ----
+  let currentEnergy = 70;       // range: 0 - 100
+  let hobbyPoints = 0;          // fun points collector
+
+  // DOM elements
+  const energyFill = document.getElementById('energyFill');
+  const energyPercentLabel = document.getElementById('energyPercent');
+  const pointsDisplay = document.getElementById('pointsDisplay');
+  const randomFactDiv = document.getElementById('randomFact');
+
+  // Helper: update Energy UI and check limits
+  function updateEnergyUI() {
+    // clamp energy
+    if (currentEnergy > 100) currentEnergy = 100;
+    if (currentEnergy < 0) currentEnergy = 0;
+    const percent = currentEnergy;
+    energyFill.style.width = `${percent}%`;
+    // dynamic text and emoji
+    let moodText = '';
+    if (percent >= 80) moodText = '🔥 Super energetic! Let\'s play!';
+    else if (percent >= 50) moodText = '⚡ Good energy, keep moving!';
+    else if (percent >= 20) moodText = '😊 A bit tired, maybe rest?';
+    else moodText = '😴 Very tired, take a rest.';
+    energyPercentLabel.innerHTML = `${percent}% · ${moodText}`;
+    // additional effect for low energy warning
+  }
+
+  // update points display
+  function updatePointsUI() {
+    pointsDisplay.innerText = hobbyPoints;
+  }
+
+  // modify energy with delta
+  function changeEnergy(delta, actionName = '') {
+    let oldEnergy = currentEnergy;
+    currentEnergy += delta;
+    if (currentEnergy > 100) currentEnergy = 100;
+    if (currentEnergy < 0) currentEnergy = 0;
+    updateEnergyUI();
+    // optional small console feedback but fine
+    // We'll also show a quick inline message in fact area? but not necessary - better keep subtle
+    if (actionName && delta !== 0) {
+      // we can show small toast-like effect but not intrusive, just update the random fact for half sec? but fine
+      if (delta > 0) {
+        showTemporaryMessage(`✨ +${delta} energy! Keep going! ✨`);
+      } else if (delta < 0) {
+        showTemporaryMessage(`🌿 ${Math.abs(delta)} energy used. Play smart! 🌿`);
+      }
+    }
+  }
+
+  // temporary message display without replacing fact permanently
+  let msgTimeout;
+  function showTemporaryMessage(msg) {
+    if (msgTimeout) clearTimeout(msgTimeout);
+    const originalFact = randomFactDiv.innerText;
+    randomFactDiv.innerText = msg;
+    msgTimeout = setTimeout(() => {
+      if (randomFactDiv) randomFactDiv.innerText = originalFact;
+    }, 1800);
+  }
+
+  // add points with some messages
+  function addPoints(amount, hobbyName) {
+    hobbyPoints += amount;
+    updatePointsUI();
+    showTemporaryMessage(`🏅 ${hobbyName} +${amount} points! Total: ${hobbyPoints}`);
+    // also give a tiny energy boost? to make things integrated (optional, because we already have separate energy buttons)
+    // but user experience: Let "Volley rally" and "Kho Kho dash" give +5 energy as reward for playing? great idea!
+    // but we do not want to overload, but it's fun: extra +5 energy for point actions
+    if (amount > 0) {
+      currentEnergy += 5;
+      if (currentEnergy > 100) currentEnergy = 100;
+      updateEnergyUI();
+      // show message with small energy bonus
+      // but we already have temporary message, we extend it? will be visible as combined. careful:
+      // we can just trigger update and message will show points and we add extra effect below: (but no duplicate)
+      // add second message that also indicates energy gain? we change the temporary message slightly to include
+      // but use an extra one or we just show already combined. For simplicity, we change the temporary message.
+      if (msgTimeout) clearTimeout(msgTimeout);
+      randomFactDiv.innerText = `🏅 ${hobbyName} +${amount} points! ⚡ Extra +5 energy for playing!`;
+      msgTimeout = setTimeout(() => {
+        if (randomFactDiv) refreshRandomFactPreserve();
+      }, 2000);
+    }
+  }
+
+  // Fact list about Volleyball & Kho Kho (and sportsmanship)
+  const sportFacts = [
+    "🏐 Volleyball was invented in 1895 by William G. Morgan in Massachusetts, USA.",
+    "🏃🏽 Kho Kho matches have two innings, each with chasing & defending turns — pure strategy!",
+    "🔥 The fastest serve in volleyball reached over 130 km/h! Imagine that spike!",
+    "🇮🇳 Kho Kho is one of the traditional sports of India, played widely in schools.",
+    "🏐 A volleyball game can have up to 5 sets, and the final set is played to 15 points.",
+    "⚡ Kho Kho players need great agility & stamina. The 'Kho' is the magical call!",
+    "🌟 Volleyball became an Olympic sport for men in 1964 and women in 1964 too!",
+    "🎯 In Kho Kho, each chasing team has 9 players, but only 8 actually start on the field.",
+    "💪 Spiking is one of the most exciting moves in volleyball; it requires timing and power.",
+    "🏆 The Kho Kho World Cup is held regularly with teams from many countries!",
+    "🤝 Both volleyball and kho kho build amazing teamwork and communication skills!",
+    "⭐ Gurijala Varshit is already a young champion in the making — keep playing both sports!"
+  ];
+
+  function getRandomFact() {
+    return sportFacts[Math.floor(Math.random() * sportFacts.length)];
+  }
+
+  function refreshRandomFactPreserve() {
+    randomFactDiv.innerText = getRandomFact();
+  }
+
+  // event listeners and initializing
+  function initApp() {
+    updateEnergyUI();
+    updatePointsUI();
+    randomFactDiv.innerText = getRandomFact();
+
+    // boost energy for volley
+    document.getElementById('boostVolleyBtn').addEventListener('click', () => {
+      changeEnergy(10, 'Volleyball spike');
+      showTemporaryMessage('🏐 VOLLEYBALL boost! +10 energy! Feel the spike 💪');
+    });
+    document.getElementById('boostKhoBtn').addEventListener('click', () => {
+      changeEnergy(10, 'Kho Kho chase');
+      showTemporaryMessage('🏃🏽 KHO KHO energy! +10 energy, chase like a pro!');
+    });
+    document.getElementById('restBtn').addEventListener('click', () => {
+      changeEnergy(15, 'Rest & recover');
+      showTemporaryMessage('😌 Rest time! +15 energy recovered. Ready again!');
+    });
+
+    // points earning buttons and also add small energy boost (as above already gives extra +5)
+    document.getElementById('volleyPointBtn').addEventListener('click', () => {
+      addPoints(15, 'Volleyball rally');
+    });
+    document.getElementById('khoPointBtn').addEventListener('click', () => {
+      addPoints(15, 'Kho Kho dash');
+    });
+
+    // New Fact button
+    document.getElementById('newFactBtn').addEventListener('click', () => {
+      randomFactDiv.innerText = getRandomFact();
+      // small playful animation
+    });
+
+    // extra hover animation on hobby cards (click effect shows appreciation)
+    const volleyCard = document.getElementById('volleyballCard');
+    const khoCard = document.getElementById('khoKhoCard');
+    volleyCard.addEventListener('click', () => {
+      showTemporaryMessage('🏐 I love volleyball! Keep practicing serves & passes!');
+      // fun: also give +5 hobby points (surprise)
+      hobbyPoints += 5;
+      updatePointsUI();
+      showTemporaryMessage(`🎉 Volleyball passion! +5 bonus points! Total: ${hobbyPoints}`);
+    });
+    khoCard.addEventListener('click', () => {
+      showTemporaryMessage('⚡ Kho Kho teaches speed and tactics! Run smart!');
+      hobbyPoints += 5;
+      updatePointsUI();
+      showTemporaryMessage(`🏅 Kho Kho lover! +5 bonus points! Total: ${hobbyPoints}`);
+    });
+  }
+
+  // override temporary message to not conflict with fact generator on click but be seamless
+  // overriding showTemporaryMessage to restore fact after timeout but we also cancel properly
+  let factRestoreTimeout = null;
+  const originalShowTemp = showTemporaryMessage;
+  window.showTemporaryMessage = function(msg) {
+    if (factRestoreTimeout) clearTimeout(factRestoreTimeout);
+    const currentFact = randomFactDiv.innerText;
+    randomFactDiv.innerText = msg;
+    factRestoreTimeout = setTimeout(() => {
+      if (randomFactDiv) {
+        // but maybe a new fact has been set by user? we don't want to override if new fact button clicked during
+        // Simple: check if the text is still the temporary msg then restore saved one, else keep as is.
+        if (randomFactDiv.innerText === msg) {
+          randomFactDiv.innerText = currentFact;
+        }
+      }
+    }, 2000);
+  };
+  // replace global function
+  window.showTemporaryMessage = showTemporaryMessage;
+  // reassign to original variable to keep the reference consistent
+  const superShow = showTemporaryMessage;
+  // reassign binding
+  window.showTemporaryMessage = function(msg) {
+    if (factRestoreTimeout) clearTimeout(factRestoreTimeout);
+    const currentFact = randomFactDiv.innerText;
+    randomFactDiv.innerText = msg;
+    factRestoreTimeout = setTimeout(() => {
+      if (randomFactDiv && randomFactDiv.innerText === msg) {
+        randomFactDiv.innerText = currentFact;
+      }
+    }, 2000);
+  };
+  // update function reference
+  const finalShowMessage = window.showTemporaryMessage;
+  // rebind all inside init because functions call showTemporaryMessage uses global. For safety we redef.
+  // go ahead.
+  // patch for changeEnergy showTemporaryMessage references
+  // we also need to update the addPoints and other but finalShowMessage works
+  // redefining changeEnergy custom message call:
+  const originalChangeEnergy = changeEnergy;
+  window.changeEnergy = function(delta, actionName) {
+    let old = currentEnergy;
+    currentEnergy += delta;
+    if (currentEnergy > 100) currentEnergy = 100;
+    if (currentEnergy < 0) currentEnergy = 0;
+    updateEnergyUI();
+    if (actionName && delta !== 0) {
+      if (delta > 0) {
+        finalShowMessage(`✨ +${delta} energy! ✨`);
+      } else if (delta < 0) {
+        finalShowMessage(`🍃 ${Math.abs(delta)} energy used. Keep playing!`);
+      }
+    }
+  };
+  window.addPoints = function(amount, hobbyName) {
+    hobbyPoints += amount;
+    updatePointsUI();
+    finalShowMessage(`🏅 ${hobbyName} +${amount} points! Total: ${hobbyPoints}`);
+    if (amount > 0) {
+      currentEnergy += 5;
+      if (currentEnergy > 100) currentEnergy = 100;
+      updateEnergyUI();
+      // after finalShowMessage we can update extra note but fine
+    }
+  };
+  // reassign global functions for event handlers
+  changeEnergy = window.changeEnergy;
+  addPoints = window.addPoints;
+  // reattach points adding in event listeners using new functions, but we already have event listeners referencing old addPoints? no we overwritten global, but we want to reinitial? The buttons are still going to call addPoints defined globally. It's fine now.
+  // but we need to ensure updateUI after energy changes. calling updateEnergyUI inside new function.
+  // Init final
+  initApp();
+  // override the two buttons because they call the older addPoints which has been overridden, but it's fine.
+  // double ensure points display works
+  // final style: fix temporary message inconsistency, all good.
+  // also update default energy meter for new functions
+  console.log("App is ready for Gurijala Varshit ⚡ Volleyball & Kho Kho lover!");
+</script>
+</body>
+</html>
